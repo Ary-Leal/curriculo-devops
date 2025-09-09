@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryostto Leal - DevOps & Cloud Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #e74c3c;
+        }
+
+        .objective {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .summary {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #555;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border-top: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .experience-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #27ae60;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 30px;
+            width: 14px;
+            height: 14px;
+            background: #27ae60;
+            border-radius: 50%;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .company-period {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .job-description {
+            line-height: 1.7;
+        }
+
+        .job-description ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .job-description li::marker {
+            color: #3498db;
+        }
+
+        .education {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .education h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .differentials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .differential-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(231,76,60,0.3);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(231,76,60,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .name { font-size: 2.2rem; }
+            .contact-info { flex-direction: column; gap: 15px; }
+            .main-content { padding: 20px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .download-btn { bottom: 20px; right: 20px; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .download-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">Aryostto Leal</h1>
+                <p class="title">DevOps & Full Stack Developer | AWS, Linux, CI/CD, Monitoramento</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        📍 Jaboatão dos Guararapes – PE
+                    </div>
+                    <div class="contact-item">
+                        📱 (81) 99717-7663
+                    </div>
+                    <div class="contact-item">
+                        ✉️ lealariosto@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        🔗 linkedin.com/in/aryostto-leal
+                    </div>
+                    <div class="contact-item">
+                        🌐 meuproximo.site/yostech-solucion
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h2 class="section-title">Objetivo Profissional</h2>
+                <div class="objective">
+                    Atuar como DevOps Júnior, contribuindo para a sustentação e evolução da infraestrutura em nuvem, com foco em automação, monitoramento e colaboração com times de desenvolvimento e produto.
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Resumo Profissional</h2>
+                <p class="summary">
+                    Profissional com sólida experiência em desenvolvimento web e práticas DevOps, atuando em ambientes Linux e Windows, com foco em infraestrutura como código, automação de rotinas e monitoramento de sistemas. Domínio de ferramentas como AWS, Docker, Terraform, Prometheus, Grafana, Jenkins e Git, além de vivência com pipelines CI/CD e administração de servidores. Perfil proativo, comunicativo e orientado à entrega de soluções escaláveis e seguras.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Competências Técnicas</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Cloud & Infraestrutura</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Terraform</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Vagrant</span>
+                            <span class="skill-tag">Ansible</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>DevOps & Automação</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Jenkins</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">GitHub Actions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Monitoramento</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Prometheus</span>
+                            <span class="skill-tag">Grafana</span>
+                            <span class="skill-tag">Alertmanager</span>
+                            <span class="skill-tag">Loki</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Desenvolvimento Web</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">APIs REST</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Bancos de Dados</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">SQL Server</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Sistemas Operacionais</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Linux Ubuntu</span>
+                            <span class="skill-tag">CentOS</span>
+                            <span class="skill-tag">Windows Server</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Experiência Profissional</h2>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">DevOps & Cloud Engineer | Freelancer</h3>
+                    <p class="company-period">Ago/2025 – Atual | Recife – PE</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>Sustentação de ambientes em AWS com foco em automação e segurança</li>
+                            <li>Configuração de pipelines CI/CD com GitHub Actions e Jenkins</li>
+                            <li>Monitoramento de aplicações com Prometheus, Grafana e Alertmanager</li>
+                            <li>Suporte técnico a times de desenvolvimento e produto</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">Full Stack Developer | Yostech Solucion</h3>
+                    <p class="company-period">Jan/2023 – Ago/2025 | Recife – PE</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>Desenvolvimento de aplicações completas com React e Node.js</li>
+                            <li>Automação de deploys e versionamento com Git e Docker</li>
+                            <li>Integração de sistemas e bancos de dados relacionais e NoSQL</li>
+                            <li>Colaboração em squads ágeis com foco em entregas contínuas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">Yostech Cloud Manage</h3>
+                    <p class="company-period">Jan/2023 – Set/2024</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>Gerenciamento de infraestrutura em nuvem</li>
+                            <li>Implementação de práticas DevOps e observabilidade</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Formação Acadêmica</h2>
+                <div class="education">
+                    <h3>UNIFG – Bacharelado em Ciência da Computação</h3>
+                    <p>Mar/2012 – Dez/2016</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Diferenciais</h2>
+                <div class="differentials">
+                    <div class="differential-item">
+                        Experiência com ambientes SaaS e cultura de startups
+                    </div>
+                    <div class="differential-item">
+                        Vivência com ferramentas de observabilidade e automação
+                    </div>
+                    <div class="differential-item">
+                        Perfil ágil, organizado e com excelente comunicação técnica
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Currículo atualizado em setembro de 2025 | Disponível para oportunidades DevOps Júnior</p>
+        </footer>
+    </div>
+
+    <button class="download-btn" onclick="window.print()">💾 Salvar PDF</button>
+
+    <script>
+        // Adicionar animações suaves ao scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const scrollTop = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollTop >= sectionTop - window.innerHeight / 2 && scrollTop < sectionTop + sectionHeight) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Configurar animação inicial
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.6s ease';
+            });
+            
+            // Trigger initial animation
+            setTimeout(() => {
+                window.dispatchEvent(new Event('scroll'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
